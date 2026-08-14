@@ -1,0 +1,251 @@
+/* ใช้กับทุก element */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  color: #222222;
+}
+
+.container {
+  width: calc(100% - 2rem);
+  margin-inline: auto;
+}
+
+a {
+  color: #1a4d8f;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Header / Nav (Flexbox) ---------- */
+.site-header {
+  background-color: #1a4d8f;
+  color: #ffffff;
+  padding: 0.75rem 0;
+}
+
+.header-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0 0;
+  padding: 0;
+}
+
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.main-nav a.active {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* ---------- Page layout (Grid: sidebar + main) ---------- */
+.page-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+aside.sidebar {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+aside.sidebar h2 {
+  font-size: 1rem;
+  margin-top: 0;
+}
+
+aside.sidebar ul {
+  padding-left: 1.1rem;
+}
+
+/* ---------- Card grid (quick actions / courses) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #e3ecf7;
+  color: #1a4d8f;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+}
+
+/* ---------- Table / schedule (Grid) ---------- */
+.schedule-wrapper {
+  overflow-x: auto;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 70px repeat(5, minmax(110px, 1fr));
+  gap: 2px;
+  min-width: 600px;
+  background-color: #dddddd;
+}
+
+.schedule-grid .cell {
+  background-color: #ffffff;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.schedule-grid .head {
+  background-color: #1a4d8f;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+}
+
+.schedule-grid .time {
+  background-color: #eeeeee;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.schedule-grid .class {
+  background-color: #e3ecf7;
+}
+/* ---------- Login page ---------- */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.login-card {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-card h2 {
+  margin-top: 0;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cccccc;
+  border-radius: 0.3rem;
+  font-size: 1rem;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #1a4d8f;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.3rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.login-note {
+  text-align: center;
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: #1a4d8f;
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+/* =========================
+   Tablet: ตั้งแต่ 768px
+   ========================= */
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+
+  .site-header .container {
+    width: calc(100% - 2rem);
+    max-width: 100%;
+  }
+
+  .page-layout {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   Desktop: ตั้งแต่ 1200px
+   ========================= */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1100px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
